@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TalentAI — Smart Recruitment Platform</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="logo">Talent<span>AI</span></a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#resume">Resume AI</a></li>
+        <li><a href="#jobs">Jobs</a></li>
+        <li><a href="#screen">Screener</a></li>
+      </ul>
+      <a href="#resume" class="btn-nav">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="badge">🤖 Powered by Claude AI</div>
+      <h1>Recruitment,<br/><em>Reimagined</em> by AI</h1>
+      <p>Automate screening, match top talent, and hire smarter — with AI that reads resumes, ranks candidates, and predicts culture fit in seconds.</p>
+      <div class="hero-actions">
+        <a href="#resume" class="btn-primary">Analyze a Resume</a>
+        <a href="#screen" class="btn-ghost">Screen Candidates</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>10x</strong><span>Faster Hiring</span></div>
+        <div class="stat"><strong>94%</strong><span>Match Accuracy</span></div>
+        <div class="stat"><strong>3hrs</strong><span>Saved per Role</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="card-float card1">
+        <div class="cf-icon">✅</div>
+        <div class="cf-text"><strong>Resume Scored</strong><span>Priya Sharma · 91/100</span></div>
+      </div>
+      <div class="card-float card2">
+        <div class="cf-icon">🎯</div>
+        <div class="cf-text"><strong>Job Match</strong><span>Senior Dev · 88% fit</span></div>
+      </div>
+      <div class="card-float card3">
+        <div class="cf-icon">🧠</div>
+        <div class="cf-text"><strong>AI Screened</strong><span>12 candidates today</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="section-label">What We Do</div>
+    <h2>Everything you need to<br/>hire the right people</h2>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon">📄</div>
+        <h3>Resume Intelligence</h3>
+        <p>AI parses and scores resumes against job requirements, surfacing skills, gaps, and red flags instantly.</p>
+      </div>
+      <div class="feat-card feat-card--accent">
+        <div class="feat-icon">🔍</div>
+        <h3>Semantic Job Matching</h3>
+        <p>Goes beyond keywords — understands context, seniority, industry norms to rank the best-fit candidates.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🗣️</div>
+        <h3>AI Candidate Screening</h3>
+        <p>Generate tailored screening questions and get AI-powered evaluation summaries per candidate.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📊</div>
+        <h3>Bias-Free Scoring</h3>
+        <p>Structured, objective scoring rubrics ensure fair evaluation across all applicants.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">⚡</div>
+        <h3>Instant JD Generator</h3>
+        <p>Describe the role in plain English — get a complete, inclusive job description in seconds.</p>
+      </div>
+      <div class="feat-card feat-card--accent">
+        <div class="feat-icon">🤝</div>
+        <h3>Culture Fit Analysis</h3>
+        <p>AI reads between the lines to assess soft skills, communication style, and team alignment.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME ANALYZER -->
+  <section class="tool-section" id="resume">
+    <div class="tool-wrap">
+      <div class="tool-header">
+        <div class="section-label">AI Tool #1</div>
+        <h2>Resume Analyzer</h2>
+        <p>Paste a resume and a job description. Our AI scores the candidate and gives actionable feedback.</p>
+      </div>
+      <div class="tool-body">
+        <div class="input-col">
+          <div class="field-group">
+            <label>📋 Job Description</label>
+            <textarea id="jd-input" placeholder="Paste the job description here...
+e.g. We are looking for a Senior Frontend Engineer with 5+ years of experience in React, TypeScript, and system design..."></textarea>
+          </div>
+          <div class="field-group">
+            <label>👤 Candidate Resume</label>
+            <textarea id="resume-input" placeholder="Paste the candidate's resume here...
+e.g. John Doe — 6 years experience at Google, Meta. Skills: React, TypeScript, Node.js, AWS..."></textarea>
+          </div>
+          <button class="btn-primary" id="analyze-btn" onclick="analyzeResume()">
+            <span class="btn-text">Analyze Resume</span>
+            <span class="btn-loader" style="display:none">Analyzing…</span>
+          </button>
+        </div>
+        <div class="output-col" id="resume-output">
+          <div class="output-placeholder">
+            <div class="ph-icon">🤖</div>
+            <p>Your AI analysis will appear here. Fill in both fields and click Analyze.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOB BOARD -->
+  <section class="tool-section alt-bg" id="jobs">
+    <div class="tool-wrap">
+      <div class="tool-header">
+        <div class="section-label">AI Tool #2</div>
+        <h2>Job Description Generator</h2>
+        <p>Describe the role you need to fill and let AI write a complete, inclusive job description.</p>
+      </div>
+      <div class="tool-body">
+        <div class="input-col">
+          <div class="field-group">
+            <label>🏢 Company & Role Info</label>
+            <textarea id="jdgen-input" placeholder="Describe what you need:
+e.g. We're a fintech startup hiring a Data Scientist to build fraud detection models. 3+ years experience, Python, ML. Remote-friendly team of 30. Competitive salary + equity."></textarea>
+          </div>
+          <div class="field-group-row">
+            <div class="field-group half">
+              <label>Seniority</label>
+              <select id="seniority">
+                <option>Junior</option>
+                <option selected>Mid-level</option>
+                <option>Senior</option>
+                <option>Lead / Manager</option>
+              </select>
+            </div>
+            <div class="field-group half">
+              <label>Work Type</label>
+              <select id="work-type">
+                <option>Remote</option>
+                <option>Hybrid</option>
+                <option>On-site</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-primary" id="jdgen-btn" onclick="generateJD()">
+            <span class="btn-text">Generate Job Description</span>
+            <span class="btn-loader" style="display:none">Generating…</span>
+          </button>
+        </div>
+        <div class="output-col" id="jdgen-output">
+          <div class="output-placeholder">
+            <div class="ph-icon">✍️</div>
+            <p>Your AI-generated job description will appear here.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CANDIDATE SCREENER -->
+  <section class="tool-section" id="screen">
+    <div class="tool-wrap">
+      <div class="tool-header">
+        <div class="section-label">AI Tool #3</div>
+        <h2>Candidate Screener</h2>
+        <p>Generate tailored screening questions and get an AI evaluation for any candidate-role pairing.</p>
+      </div>
+      <div class="tool-body">
+        <div class="input-col">
+          <div class="field-group">
+            <label>🎯 Role Title</label>
+            <input type="text" id="role-input" placeholder="e.g. Product Manager, DevOps Engineer, UX Designer" />
+          </div>
+          <div class="field-group">
+            <label>📝 Key Requirements (comma-separated)</label>
+            <input type="text" id="reqs-input" placeholder="e.g. 5 years exp, Python, team leadership, agile" />
+          </div>
+          <div class="field-group">
+            <label>💡 Candidate Background (brief)</label>
+            <textarea id="cand-bg" placeholder="e.g. 4 years as software engineer at a startup, led a team of 3, switched from backend to PM role recently..."></textarea>
+          </div>
+          <button class="btn-primary" id="screen-btn" onclick="screenCandidate()">
+            <span class="btn-text">Generate Screening Report</span>
+            <span class="btn-loader" style="display:none">Screening…</span>
+          </button>
+        </div>
+        <div class="output-col" id="screen-output">
+          <div class="output-placeholder">
+            <div class="ph-icon">🗂️</div>
+            <p>Screening questions and evaluation report will appear here.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-inner">
+      <h2>Ready to hire smarter?</h2>
+      <p>TalentAI brings the power of large language models directly into your recruitment workflow — no complex setup required.</p>
+      <a href="#resume" class="btn-primary btn-large">Start for Free</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="logo">Talent<span>AI</span></div>
+      <p>AI-Powered Smart Recruitment · Built with Claude by Anthropic</p>
+      <p class="footer-note">Add your Anthropic API key in <code>app.js</code> to enable AI features.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
